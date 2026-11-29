@@ -1,0 +1,16 @@
+{
+  "name": "Kayth's Purrfect Place",
+  "short_name": "Purrfect Place",
+  "description": "A cozy dress-up, shopping and pet game made with love by Lyan.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#FDE0EA",
+  "theme_color": "#F7A8C0",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

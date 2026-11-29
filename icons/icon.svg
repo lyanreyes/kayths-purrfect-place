@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FDE0EA"/><stop offset="1" stop-color="#F7A8C0"/></linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <g fill="#fff" opacity=".7"><circle cx="70" cy="80" r="7"/><circle cx="450" cy="120" r="5"/><circle cx="430" cy="440" r="8"/><circle cx="60" cy="420" r="5"/></g>
+  <text x="400" y="110" font-size="56">✨</text>
+  <g stroke="#4A3B45" stroke-width="10" stroke-linejoin="round" stroke-linecap="round">
+    <!-- ears -->
+    <path d="M128,200 Q118,96 150,84 Q200,104 230,150Z" fill="#F2CFA2"/>
+    <path d="M384,200 Q394,96 362,84 Q312,104 282,150Z" fill="#F2CFA2"/>
+    <!-- cheek fluff -->
+    <path d="M118,250 Q72,262 80,292 Q52,312 82,336 Q74,370 120,366 Q142,364 152,340Z" fill="#F2CFA2"/>
+    <path d="M394,250 Q440,262 432,292 Q460,312 430,336 Q438,370 392,366 Q370,364 360,340Z" fill="#F2CFA2"/>
+    <!-- head -->
+    <ellipse cx="256" cy="282" rx="150" ry="128" fill="#F2CFA2"/>
+  </g>
+  <path d="M146,170 Q148,124 160,112 Q186,126 204,154Z M366,170 Q364,124 352,112 Q326,126 308,154Z" fill="#F7A8C0"/>
+  <!-- white muzzle -->
+  <ellipse cx="256" cy="330" rx="62" ry="44" fill="#FCF1E2"/>
+  <!-- eyes -->
+  <g stroke="#4A3B45" stroke-width="9"><circle cx="196" cy="276" r="36" fill="#D98E2B"/><circle cx="316" cy="276" r="36" fill="#D98E2B"/></g>
+  <ellipse cx="196" cy="282" rx="17" ry="23" fill="#3A2E39"/><ellipse cx="316" cy="282" rx="17" ry="23" fill="#3A2E39"/>
+  <circle cx="208" cy="264" r="11" fill="#fff"/><circle cx="328" cy="264" r="11" fill="#fff"/>
+  <circle cx="186" cy="294" r="5" fill="#fff"/><circle cx="306" cy="294" r="5" fill="#fff"/>
+  <!-- blush -->
+  <ellipse cx="146" cy="330" rx="26" ry="14" fill="#F9A3B8" opacity=".8"/><ellipse cx="366" cy="330" rx="26" ry="14" fill="#F9A3B8" opacity=".8"/>
+  <!-- nose + mouth -->
+  <path d="M240,316 H272 L256,334Z" fill="#F29BAE" stroke="#4A3B45" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M256,334 Q244,354 228,344 M256,334 Q268,354 284,344" fill="none" stroke="#4A3B45" stroke-width="7" stroke-linecap="round"/>
+  <!-- whiskers -->
+  <path d="M136,322 L66,312 M136,342 L70,352 M376,322 L446,312 M376,342 L442,352" stroke="#4A3B45" stroke-width="5" stroke-linecap="round" opacity=".7"/>
+  <!-- fashion: big satin bow -->
+  <g stroke="#4A3B45" stroke-width="9" stroke-linejoin="round">
+    <path d="M330,128 Q290,62 274,104 Q270,140 330,140Z" fill="#F2629A"/>
+    <path d="M346,128 Q386,62 404,104 Q406,140 346,140Z" fill="#F2629A"/>
+    <circle cx="338" cy="134" r="18" fill="#E04F88"/>
+  </g>
+  <path d="M286,104 Q300,88 314,112 M392,104 Q378,88 364,112" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" opacity=".6"/>
+  <!-- fashion: pearl necklace -->
+  <g fill="#fff" stroke="#4A3B45" stroke-width="4">
+    <circle cx="176" cy="404" r="11"/><circle cx="204" cy="414" r="11"/><circle cx="232" cy="420" r="11"/><circle cx="256" cy="422" r="11"/><circle cx="280" cy="420" r="11"/><circle cx="308" cy="414" r="11"/><circle cx="336" cy="404" r="11"/>
+  </g>
+  <path d="M256,432 L246,452 L256,462 L266,452Z" fill="#FBE59A" stroke="#4A3B45" stroke-width="4" stroke-linejoin="round"/>
+</svg>
