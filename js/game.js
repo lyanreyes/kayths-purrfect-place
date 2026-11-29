@@ -244,11 +244,11 @@
         <button class="icon-btn" data-act="panel" data-p="settings" title="Settings">⚙️</button>
       </div>
       <nav class="nav">
-        <button data-act="panel" data-p="closet"><span class="e">👗</span>Closet</button>
-        <button data-act="panel" data-p="glam"><span class="e">💄</span>Glam</button>
-        <button class="shop" data-act="panel" data-p="shop"><span class="e">🛍️</span>Shop</button>
-        <button data-act="panel" data-p="pets"><span class="e">🐾</span>Pets</button>
-        <button data-act="panel" data-p="more"><span class="e">✨</span>More</button>
+        <button data-act="panel" data-p="closet"><span class="e">${ic('closet')}</span>Closet</button>
+        <button data-act="panel" data-p="glam"><span class="e">${ic('glam')}</span>Glam</button>
+        <button class="shop" data-act="panel" data-p="shop"><span class="e">${ic('shop')}</span>Shop</button>
+        <button data-act="panel" data-p="pets"><span class="e">${ic('pets')}</span>Pets</button>
+        <button data-act="panel" data-p="more"><span class="e">${ic('more')}</span>More</button>
       </nav></div>`;
     renderAvatar(); renderPets(); renderParcel(); renderMess(); updTint(); updHUD();
   }
@@ -282,7 +282,7 @@
     const g = $('#rm-pets'); if (!g) return;
     const ids = homePets(), slots = petSlots();
     g.innerHTML = slots.map((sl, i) => {
-      const id = ids[i], P = PETS[id], sc = (id === 'robble' ? .92 : 1) * sl.s, vb = P.vb.split(' ').map(Number);
+      const id = ids[i], P = PETS[id], pos = (S.petPos || {})[id]; if (pos) sl = Object.assign({}, sl, pos); const sc = (id === 'robble' ? .92 : 1) * sl.s, vb = P.vb.split(' ').map(Number);
       return `<g class="hot" data-act="petHome" data-id="${id}" transform="translate(${sl.x},${sl.y}) scale(${sc})"><g class="pet-idle" style="animation-delay:-${i * 1.3}s"><g class="wigw"><svg width="${vb[2]}" height="${vb[3]}" viewBox="${P.vb}" overflow="visible">${petSVG(id).replace(/^<svg[^>]*>|<\/svg>$/g, '')}</svg></g></g></g>`;
     }).join('');
   }
@@ -672,7 +672,7 @@
 
   // ---------- PETS ----------
   function petsHTML() {
-    return `<p class="muted">Tap a pet to pet, feed or play. Bonding unlocks hearts 💕</p><div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(140px,1fr))">${PET_IDS.map(id => {
+    return `<p class="muted">Tap a pet to pet, feed or play. Slide your finger over them for scratchies. <b>Press &amp; hold</b> a pet in the room to move them 🐾</p>${S.petPos && Object.keys(S.petPos).length ? '<button class="btn" style="margin-bottom:10px" data-act="petReset">↺ Reset pet spots</button>' : ''}<div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(140px,1fr))">${PET_IDS.map(id => {
       const P = PETS[id], b = S.pets[id].bond;
       return `<div class="card pet-card" data-act="petOpen" data-id="${id}"><div class="th" style="aspect-ratio:auto">${petSVG(id)}</div><div class="nm" style="font-size:15px">${P.name}</div><div class="muted" style="font-size:11px">${P.role}</div><div class="hearts-row">${'♥'.repeat(Math.min(5, Math.floor(b / 10)))}${'♡'.repeat(5 - Math.min(5, Math.floor(b / 10)))}</div></div>`;
     }).join('')}</div>`;
@@ -855,24 +855,24 @@
   // ---------- MORE / SETTINGS ----------
   function moreHTML() {
     return `<div class="more">
-      <button data-act="panel" data-p="date"><span class="e">💕</span>Date</button>
-      <button data-act="pbOpen"><span class="e">📸</span>Photobooth</button>
-      <button data-act="skincare"><span class="e">🧴</span>Skincare</button>
-      <button data-act="panel" data-p="decorate"><span class="e">🏠</span>Decorate</button>
-      <button data-act="studio"><span class="e">📱</span>Case Studio</button>
-      <button data-act="panel" data-p="games"><span class="e">🎮</span>Games</button>
-      <button data-act="panel" data-p="pantry"><span class="e">🍬</span>Pantry</button>
-      <button data-act="panel" data-p="garden"><span class="e">🌱</span>Garden</button>
-      <button data-act="bath"><span class="e">🛁</span>Bath</button>
-      <button data-act="panel" data-p="photos"><span class="e">🖼️</span>Gallery</button>
-      <button data-act="sleep"><span class="e">🛏️</span>Sleep</button>
-      <button data-act="panel" data-p="letters"><span class="e">💌</span>Letters</button>
-      <button data-act="panel" data-p="pets"><span class="e">🐾</span>Pets</button>
-      <button data-act="panel" data-p="closet" data-tab="week"><span class="e">📅</span>Fit planner</button>
-      <button data-act="panel" data-p="shop" data-cat="luxe"><span class="e">👜</span>Luxe</button>
-      <button data-act="panel" data-p="stats"><span class="e">📊</span>Stats</button>
-      <button data-act="panel" data-p="settings"><span class="e">⚙️</span>Settings</button>
-      <button data-act="quit"><span class="e">💾</span>Save &amp; quit</button></div>
+      <button data-act="panel" data-p="date"><span class="e">${ic('date')}</span>Date</button>
+      <button data-act="pbOpen"><span class="e">${ic('photobooth')}</span>Photobooth</button>
+      <button data-act="skincare"><span class="e">${ic('skincare')}</span>Skincare</button>
+      <button data-act="panel" data-p="decorate"><span class="e">${ic('decorate')}</span>Decorate</button>
+      <button data-act="studio"><span class="e">${ic('studio')}</span>Case Studio</button>
+      <button data-act="panel" data-p="games"><span class="e">${ic('games')}</span>Games</button>
+      <button data-act="panel" data-p="pantry"><span class="e">${ic('pantry')}</span>Pantry</button>
+      <button data-act="panel" data-p="garden"><span class="e">${ic('garden')}</span>Garden</button>
+      <button data-act="bath"><span class="e">${ic('bath')}</span>Bath</button>
+      <button data-act="panel" data-p="photos"><span class="e">${ic('gallery')}</span>Gallery</button>
+      <button data-act="sleep"><span class="e">${ic('sleep')}</span>Sleep</button>
+      <button data-act="panel" data-p="letters"><span class="e">${ic('letters')}</span>Letters</button>
+      <button data-act="panel" data-p="pets"><span class="e">${ic('pets')}</span>Pets</button>
+      <button data-act="panel" data-p="closet" data-tab="week"><span class="e">${ic('planner')}</span>Fit planner</button>
+      <button data-act="panel" data-p="shop" data-cat="luxe"><span class="e">${ic('luxe')}</span>Luxe</button>
+      <button data-act="panel" data-p="stats"><span class="e">${ic('stats')}</span>Stats</button>
+      <button data-act="panel" data-p="settings"><span class="e">${ic('settings')}</span>Settings</button>
+      <button data-act="quit"><span class="e">${ic('save')}</span>Save &amp; quit</button></div>
       <p class="muted" style="text-align:center;margin-top:16px">${clockStr(S.t)}<br>🛵 ${S.orders.length} on the way · 📦 ${S.parcels.length} waiting · 💌 ${S.letters.length} letters</p>`;
   }
   function settingsHTML() {
@@ -1213,9 +1213,9 @@
   // ---------- MINI GAMES ----------
   function gamesHTML() {
     return `<div class="more">
-      <button data-act="flappy"><span class="e">🐱</span>Flappy Tomy<small class="muted">best ${S.stats.flappy || 0}</small></button>
-      <button data-act="memory"><span class="e">🧠</span>Pet Memory<small class="muted">wins ${S.stats.memory || 0}</small></button>
-      <button data-act="panel" data-p="garden"><span class="e">🌱</span>Garden<small class="muted">${S.stats.flowers || 0} flowers</small></button></div>
+      <button data-act="flappy"><span class="e">${ic('flappy')}</span>Flappy Tomy<small class="muted">best ${S.stats.flappy || 0}</small></button>
+      <button data-act="memory"><span class="e">${ic('memory')}</span>Pet Memory<small class="muted">wins ${S.stats.memory || 0}</small></button>
+      <button data-act="panel" data-p="garden"><span class="e">${ic('garden')}</span>Garden<small class="muted">${S.stats.flowers || 0} flowers</small></button></div>
       <p class="muted" style="text-align:center;margin-top:14px">Mini games pay Purrcoins 🪙 for your shopping</p>`;
   }
   function flappy() {
@@ -1389,10 +1389,30 @@
     const el = e.target.closest('#rm-pets [data-act="petHome"]') || e.target.closest('#petBig');
     if (!el || !el.dataset.id) return;
     try { el.setPointerCapture(e.pointerId); } catch (_) { }
-    scr = { id: el.dataset.id, x: e.clientX, y: e.clientY, dist: 0, total: 0, last: 0, purr: 0, happy: false };
+    scr = { pid: e.pointerId, id: el.dataset.id, x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY, dist: 0, total: 0, last: 0, purr: 0, happy: false };
+    if (el.closest('#rm-pets')) {
+      clearTimeout(holdT);
+      holdT = setTimeout(() => { if (scr && Math.hypot(scr.x - scr.sx, scr.y - scr.sy) < 10) startCarry(el, scr.id); }, 420);
+    }
   });
+  let holdT = null, carry = null;
+  function svgPoint(e) { const sv = $('#room svg'), pt = sv.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; return pt.matrixTransform(sv.getScreenCTM().inverse()); }
+  function startCarry(el, id) {
+    const m = (el.getAttribute('transform') || '').match(/scale\(([\d.]+)\)/), sc = m ? +m[1] : .5;
+    const base = (S.petPos && S.petPos[id] && S.petPos[id].s) || (sc / (id === 'robble' ? .92 : 1));
+    carry = { pid: scr ? scr.pid : null, el, id, s: base, sc }; scr = null; el.classList.add('carried'); fx.bloop(); if (navigator.vibrate) navigator.vibrate(15);
+    say(id, `${PETS[id].name}: ${pick(['wheee! 🐾', 'where are we going?', '*dangles happily*', 'put me somewhere cozy 🥺'])}`);
+  }
   app.addEventListener('pointermove', e => {
-    if (!scr) return;
+    if (carry) {
+      if (carry.pid != null && e.pointerId !== carry.pid) return;
+      e.preventDefault();
+      const p = svgPoint(e), vb = PETS[carry.id].vb.split(' ').map(Number), w = vb[2] * carry.sc, h = vb[3] * carry.sc;
+      carry.x = p.x - w / 2; carry.y = Math.max(330 - h * .2, Math.min(560 - h, p.y - h * .6));
+      carry.el.setAttribute('transform', `translate(${carry.x},${carry.y}) scale(${carry.sc})`);
+      return;
+    }
+    if (!scr || e.pointerId !== scr.pid) return;
     const d = Math.hypot(e.clientX - scr.x, e.clientY - scr.y); scr.x = e.clientX; scr.y = e.clientY;
     if (d < 2) return;
     e.preventDefault();
@@ -1408,7 +1428,15 @@
       mark();
     }
   }, { passive: false });
-  const scrEnd = () => { if (!scr) return; if (scr.total > 25) suppressClick = performance.now(); const id = scr.id, was = scr.happy; scr = null; if (was) setTimeout(() => { if (!scr || scr.id !== id) petArt(id, 'n'); }, 800); };
+  const scrEnd = e => {
+    const cur = carry || scr; if (cur && cur.pid != null && e && e.pointerId !== cur.pid) return;
+    clearTimeout(holdT);
+    if (carry) {
+      const c = carry; carry = null; c.el.classList.remove('carried');
+      if (c.x != null) { S.petPos = S.petPos || {}; S.petPos[c.id] = { x: Math.round(c.x), y: Math.round(c.y), s: c.s }; mark(); fx.pop(); }
+      suppressClick = performance.now(); return;
+    }
+    if (!scr) return; if (scr.total > 25) suppressClick = performance.now(); const id = scr.id, was = scr.happy; scr = null; if (was) setTimeout(() => { if (!scr || scr.id !== id) petArt(id, 'n'); }, 800); };
   ['pointerup', 'pointercancel'].forEach(ev => app.addEventListener(ev, scrEnd));
 
   // ---------- 📱 CASE STUDIO (zoomed-in phone, swap cases, photo inserts) ----------
@@ -1559,6 +1587,7 @@
     quit() { save(); fx.bloop(); closeModal(true); titleScreen(); },
   };
   Object.assign(A, {
+    petReset() { S.petPos = {}; mark(); fx.swish(); renderPets(); rerender(); toast('Pets went back to their spots 🐾'); },
     studio() { fx.sparkle(); const el = $('.panel'); if (el && innerWidth < 1100) { el.remove(); panel = null; } caseStudio('cases'); },
     studioTab(d) { fx.tab(); studioTab = d.tab; studioRefresh(); },
     caseUse(d) { S.eq.phone = d.u; fx.swish(); studioRefresh(); },
