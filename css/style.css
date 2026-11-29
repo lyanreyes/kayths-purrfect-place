@@ -383,3 +383,4 @@ button,.card,.chip,.hot,.sw{touch-action:manipulation}
 .carried{filter:drop-shadow(0 10px 8px rgba(74,59,69,.3));cursor:grabbing}
 .carried .pet-idle{animation:none}
 @media (min-width:700px){.nav{height:calc(96px + env(safe-area-inset-bottom))}.room{bottom:calc(96px + env(safe-area-inset-bottom))}}
+.coin{width:1.1em;height:1.1em;display:inline-block;vertical-align:-.2em;flex:none}

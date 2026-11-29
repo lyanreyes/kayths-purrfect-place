@@ -1643,6 +1643,15 @@
     if (a === 'roomCustom') rerender();
   });
   setInterval(() => { if (S) save(); }, 20000);
+  // Purrcoin: replace the 🪙 emoji (grey on some devices) with a gold drawn coin everywhere
+  const COIN_SVG = '<svg class="coin" viewBox="0 0 20 20" aria-label="Purrcoins"><circle cx="10" cy="10" r="8.6" fill="#F6C945" stroke="#B9851F" stroke-width="1.6"/><circle cx="10" cy="10" r="6" fill="#FBDA6A"/><g fill="#C9962A"><ellipse cx="10" cy="11.6" rx="2.6" ry="2.1"/><circle cx="7" cy="8.6" r="1.1"/><circle cx="9" cy="7.2" r="1.1"/><circle cx="11" cy="7.2" r="1.1"/><circle cx="13" cy="8.6" r="1.1"/></g><path d="M5.2,6.4 Q7,4.2 9.6,4" fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity=".7"/></svg>';
+  function coinify(root) {
+    const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: n => n.nodeValue.indexOf('🪙') >= 0 && !(n.parentNode && n.parentNode.closest && n.parentNode.closest('svg')) ? 1 : 2 });
+    const list = []; while (w.nextNode()) list.push(w.currentNode);
+    list.forEach(n => { const t = document.createElement('span'); t.innerHTML = esc(n.nodeValue).replace(/🪙/g, COIN_SVG); n.replaceWith(...t.childNodes); });
+  }
+  new MutationObserver(ms => { for (const m of ms) m.addedNodes.forEach(n => { if (n.nodeType === 3) { if (n.parentNode) coinify(n.parentNode); } else if (n.nodeType === 1) coinify(n); }); })
+    .observe(app, { childList: true, subtree: true });
   // tiny helper for testing in the browser console
   window.KPP = { standalone: (i) => standalone(i, '0 0 300 360', 900, 1080), scene: () => sceneInner(S.photos[0]), state: () => S, skip: m => { const a = S.t; S.t += m; advance(a, S.t); updHUD(); } };
 

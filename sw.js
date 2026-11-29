@@ -1,6 +1,6 @@
 // Lets the game open from the home screen (and work offline after the first visit).
 // Network first, so updates always show up; the cache is only a fallback.
-const CACHE = 'kpp-v2';
+const CACHE = 'kpp-v3';
 self.addEventListener('install', e => self.skipWaiting());
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch', e => {
